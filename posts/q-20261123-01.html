@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>红魔赛马：210 张创世卡、199 匹参赛马，两个数字不是同一件事</title>
+<meta name="description" content="红魔赛马：210 张创世卡、199 匹参赛马，两个数字不是同一件事">
+<link rel="canonical" href="https://openxcn.github.io/redveil-content/posts/q-20261123-01.html">
+<link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
+<header><span class="mark"></span><div><div class="brand">红魔赛马</div><div class="sub">RED VEIL RACING</div></div></header>
+<h1>红魔赛马：210 张创世卡、199 匹参赛马，两个数字不是同一件事</h1>
+<div class="meta">2026-11-23</div>
+<p>红魔赛马（Red Veil Racing）在 2026-11-15 08:17（北京时间）、区块高度 133638043 前后的链上快照里，有两个常被混为一谈的数字：创世卡 210 张、参赛马 199 匹。它们来自两个不同的合约，本文只讲结构差异与核对方法，不做任何价格判断。</p>
+<p>创世卡在 GenesisCardNFT（0x05c4Fa4bcD2040b6a71687564992ede99A066f7e），看 nextId()：快照时为 211，因为发卡时取 nextId 再自增，所以已发 210 张。参赛马在 HorseNFT（0x70a3B7E937DCA935Be59A98f35036325beeb5329），看 totalSupply()：快照时为 199，nextTokenId() 为 200。读错合约，结论就会整体偏移。</p>
+<p>盲盒的三个读数是 totalOpened()、left()、horsesLeft()，快照时分别为 420、0、0，即 420 盒已全部开出。单盒定价 10000 R-MAB 或 10 USDT，售出不退。这组数字说明新增供给已经结束，之后讨论的「新进入」只能发生在存量资产之间。</p>
+<p>创世盲盒 420 盒精确产出 210 匹马，其中公马 10 匹、母马 200 匹，其余为空盒。快照时 210 张卡对 199 匹马，说明两者属于不同资产类别，不是同一个计数器，差值会随链上活动变化，不是固定值。把卡数直接当成马数，就会得出错误的供给结论。</p>
+<p>第一，把 nextId() 直接当成已发数量会多算 1 张，因为编号从 1 起。第二，把两个合约的读数放在一起比较，会得出「少了 11 匹马」的错觉，其实统计对象不同。第三，这些数字会变，事实库规定超过 14 天必须重核，拿旧快照当现状是最常见的误读。</p>
+<p>想看自己手里有什么，要分别看卡与马；想估算一场比赛要准备什么，要到托管与保证金规则里找。报名免费指报名这个动作，参赛的马必须托管在社长开设的养马场，托管费按天以 R-MAB 支付、预付不退、单次至少 30 天；保证金下限为 R-MAB 场 10 万 R-MAB、USDT 场 50 USDT，可无限滚存，退出与沉淀提现不抽成。</p>
+<p>用 JSON-RPC 的 eth_call 即可：totalSupply() 选择器是 0x18160ddd、nextId() 是 0x61b8ce8c、nextTokenId() 是 0x75794a3c，返回十六进制转十进制。主网可换多个公共节点交叉比对，正常应完全一致。主网当前以公测形式运行，合约开源可审计，用户自持私钥。</p>
+<p>本文由红魔 NFT 官方团队发布，不构成投资建议。</p>
+<a class="cta" href="https://redveil.redmagic.pro">进入官网 redveil.redmagic.pro</a>
+<div class="note">红魔 NFT 官方团队。主网公测，不构成投资建议，不承诺收益。</div>
+</div></body></html>

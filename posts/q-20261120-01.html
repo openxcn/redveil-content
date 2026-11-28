@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>两个币、两个奖池：红魔赛马的双币独立结算怎么运作</title>
+<meta name="description" content="两个币、两个奖池：红魔赛马的双币独立结算怎么运作">
+<link rel="canonical" href="https://openxcn.github.io/redveil-content/posts/q-20261120-01.html">
+<link rel="stylesheet" href="../style.css"></head><body><div class="wrap">
+<header><span class="mark"></span><div><div class="brand">红魔赛马</div><div class="sub">RED VEIL RACING</div></div></header>
+<h1>两个币、两个奖池：红魔赛马的双币独立结算怎么运作</h1>
+<div class="meta">2026-11-20</div>
+<p>红魔赛马（Red Veil Racing）同时存在两种结算单位：平台通证 R-MAB 与稳定币 RUSDT。本文只讲结构，不涉及价格判断。</p>
+<h2>一、两种币的参数不同。R-MAB 是 8 位小数、总量 2000 亿的平台特权通证；RUSDT 是 18 位小数、固定供应 500 万且不可增发的结算单位。小数位不同意味着同一串数字在两种币里代表的金额相差 10 个数量级，读写合约时必须区分。</h2>
+<h2>二、奖池各自独立。R-MAB 场与 USDT 场分开报名、分开下注、分开赔付，互不混用。这意味着某一场的无人押中不会影响另一场的赔付池。</h2>
+<h2>三、下注池的拆分对两种币一致：冠军赔付 75%、马主返佣 5%、平台四档分润 20%；四档再按金库 30%、提案人 30%、邀请人 30%、基金会社长 10% 分配。</h2>
+<h2>四、成本也分币种。参赛需要把马匹托管在社长开设的养马场，托管费按天以 R-MAB 支付给场主，预付不退、单次至少 30 天；保证金则按对应币种各自设下限。</h2>
+<h2>五、为什么这样设计。把特权通证与稳定结算分开，可以让平台激励与场次结算不被同一价格曲线绑死；代价是用户需要自己分清每个动作花的是哪种币。</h2>
+<p>想核对参数，可以直接读合约：主网盲盒 GenesisBox 0x89c7f5352A5391ddeaa64Da0708A80e3f92c7e60，主网参赛合约 0x70a3B7E937DCA935Be59A98f35036325beeb5329。</p>
+<p>个人整理，非官方公告，不构成投资建议。主网以公测形式运行，规则参数以链上实际读取为准。</p>
+<a class="cta" href="https://redveil.redmagic.pro">进入官网 redveil.redmagic.pro</a>
+<div class="note">红魔 NFT 官方团队。主网公测，不构成投资建议，不承诺收益。</div>
+</div></body></html>
